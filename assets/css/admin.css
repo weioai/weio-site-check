@@ -1,0 +1,20 @@
+/* Weio Site Check admin page. */
+.weio-sc .weio-sc-intro { max-width: 860px; font-size: 14px; }
+.weio-sc .weio-sc-run { margin: 16px 0 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.weio-sc .weio-sc-summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.weio-sc .weio-sc-check { background: #fff; border: 1px solid #c3c4c7; border-left-width: 4px; padding: 4px 16px 8px; margin: 12px 0; max-width: 960px; }
+.weio-sc .weio-sc-check h3 { display: flex; align-items: center; gap: 10px; margin: 12px 0 6px; font-size: 15px; }
+.weio-sc .weio-sc-finding { font-size: 14px; margin-top: 4px; }
+.weio-sc .weio-sc-details { list-style: disc; margin: 4px 0 8px 20px; word-break: break-word; }
+.weio-sc .weio-sc-details li { margin-bottom: 2px; }
+.weio-sc .weio-sc-service { border-top: 1px solid #f0f0f1; padding-top: 8px; }
+.weio-sc .weio-sc-badge { display: inline-block; border-radius: 3px; padding: 2px 8px; font-size: 12px; font-weight: 600; line-height: 1.6; color: #fff; background: #646970; }
+.weio-sc .weio-sc-badge-problem { background: #b32d2e; }
+.weio-sc .weio-sc-badge-warning { background: #996800; }
+.weio-sc .weio-sc-badge-pass { background: #00703c; }
+.weio-sc .weio-sc-badge-skipped { background: #646970; }
+.weio-sc .weio-sc-check-problem { border-left-color: #b32d2e; }
+.weio-sc .weio-sc-check-warning { border-left-color: #dba617; }
+.weio-sc .weio-sc-check-pass { border-left-color: #00a32a; }
+.weio-sc .weio-sc-check-skipped { border-left-color: #8c8f94; }
+.weio-sc .weio-sc-about { max-width: 860px; color: #50575e; }
