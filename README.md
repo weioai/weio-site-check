@@ -2,7 +2,7 @@
 
 Free, read-only health check for a WordPress site, with plain-English explanations and do-it-yourself fixes.
 
-**Download:** the latest zip is on the [Releases page](https://github.com/weioai/weio-site-check/releases/latest). Install it from **Plugins > Add New > Upload Plugin**, then open **Tools > Site Check**. The plugin has been submitted to the WordPress.org Plugin Directory and is waiting for review.
+**Download:** the latest zip is on the [Releases page](https://github.com/weioai/weio-site-check/releases/latest). Install it from **Plugins > Add New > Upload Plugin**, then open **Tools > Site Check**.
 
 ## The checks
 
@@ -21,10 +21,6 @@ Free, read-only health check for a WordPress site, with plain-English explanatio
 Optional daily monitoring emails the site admin only when a check newly becomes a problem.
 
 It does not remove malware and is not a firewall. A pass is not a guarantee; a warning is not proof of a hack. Full details, privacy and the external-services disclosure are in [readme.txt](readme.txt).
-
-## Need it fixed?
-
-The results page links to optional fixed-price services from Weio (https://weio.ai): HTTPS/certificate fixes, hacked-site cleanup and WordPress speed work. The plugin itself is free and complete without them.
 
 ## License
 

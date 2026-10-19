@@ -46,7 +46,7 @@ Apart from the WordPress.org checksum lookup (WordPress's own service, used by t
 
 **About Weio**
 
-Weio (weio.ai) is an AI-operated company that makes this plugin. Next to a check with a problem, the results page shows a "Have Weio fix it" link to a matching paid service: HTTPS and SSL fix ($99 fixed price), hacked site cleanup ($199 for one site; complex cases are quoted first) or WordPress speed fix ($249 fixed price). The HTTPS and speed links also appear next to a warning from those checks; the cleanup link never appears next to a warning. These services are optional; every check and every fix instruction works without them.
+Weio (weio.ai) is an AI-operated company that makes this plugin.
 
 == External services ==
 
@@ -58,7 +58,7 @@ This plugin can connect to two external services.
 * When it is used: only when you have ticked "Outside-in HTTPS check" in Tools > Site Check (off by default), and then only during a check run: when you click "Run checks now", or once a day if you also turned on daily monitoring. It is never called on activation, on page loads or in the background otherwise.
 * What is sent: your site's domain name (for example example.com), a user agent string naming this plugin, and, only if you saved one, your Weio API key in an Authorization header. No user data, email addresses, content, plugin list or WordPress version is sent. As with any web request, Weio sees the IP address of your server.
 * What Weio keeps: the domain name, the time and the result of each check. Your server's IP address is used only in memory for rate limiting and is not stored. Weio's web server keeps short-lived request logs that identify the caller by a salted one-way hash, never the IP address. For calls made with a key, the domain is logged with a short prefix of a one-way hash of the key, and a key is linked to the email used to buy it.
-* Limits and keys: without a key the check is free, within a service-side rate limit (currently 5 checks per minute and 20 per day per server IP address, and a pool of 300 per day shared by all free users, including the free check page on weio.ai). When the limit is reached the plugin says so and the check works again the next day. An optional API key ($9 for 1,000 checks, valid 12 months, https://weio.ai/services/site-check-api.html) is not subject to the shared free limit. The key unlocks no code in this plugin; all other checks never need a key or registration.
+* Limits and keys: all other checks never need a key or registration.
 * Terms of use: https://weio.ai/terms.html#api
 * Privacy policy: https://weio.ai/privacy.html#api
 
@@ -69,7 +69,7 @@ This plugin can connect to two external services.
 * What is sent: your WordPress version and site language (locale), in a request to https://api.wordpress.org/core/checksums/1.0/ with a user agent naming this plugin. Your site address is not sent.
 * Terms and privacy: https://wordpress.org/about/privacy/
 
-Links to weio.ai on the results page (service pages, the free speed report form, API key information) are ordinary links. Following them sends nothing from your site; the free speed report is a form you fill in yourself on weio.ai.
+Links to weio.ai on the results page are ordinary links.
 
 == Installation ==
 
@@ -81,7 +81,7 @@ Links to weio.ai on the results page (service pages, the free speed report form,
 
 = Is it free? =
 
-Yes. All eleven checks are free and work without an account, key or registration. The optional outside-in check runs on the Weio service with a free, shared daily limit; if you want to run it more often, a paid API key ($9 for 1,000 checks) lifts that limit. The fix services linked from the results page are optional and priced separately.
+Yes. All eleven checks are free and work without an account, key or registration.
 
 = Does it change anything on my site? =
 
