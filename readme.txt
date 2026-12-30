@@ -12,6 +12,10 @@ Checks HTTPS, SSL expiry, mixed content, core files, PHP in uploads, spam and cl
 
 == Description ==
 
+**This is the readme of the older version 1.0.0.** The current version is on WordPress.org: https://wordpress.org/plugins/weio-site-check/
+
+In 1.0.0, the optional outside-in HTTPS check (check 4) no longer works, because the Weio service behind it is switched off. Leave it off. The other ten checks do not use Weio.
+
 Weio Site Check runs eleven read-only checks on your own site and explains every result in plain English: what was found, why it matters, and how to fix it yourself. It changes nothing on your site.
 
 **What makes it different:** most security plugins scan files for known malware signatures. Weio Site Check also looks at what visitors and Google actually receive: spam shown only to a Googlebot user agent, redirects only for visitors arriving from Google, spam URLs in your sitemap, an SSL certificate that is about to expire, and whether a WooCommerce shopper can reach checkout over https. It is one read-only page with no account, no scanning service and no settings to learn.
@@ -23,7 +27,7 @@ Open **Tools > Site Check** and click **Run checks now**. A run takes up to abou
 1. **HTTPS in WordPress settings**: both WordPress addresses start with https://.
 2. **http to https redirect**: the http:// address sends visitors to https:// with a permanent (301 or 308) redirect.
 3. **SSL certificate**: connects to your domain on port 443 from your server and reads the certificate it is given: days until it expires, whether it matches your domain, and whether browsers trust it (self-signed or incomplete chain).
-4. **Outside-in HTTPS check (optional, off by default)**: asks the Weio service to load your domain and its www twin from the public internet, the way a visitor would. It also tests the www version of your address, which the local checks do not, and reports what a visitor sees, such as a "Not secure" label. Its view can differ from your server's when your host resolves your own domain to itself or blocks the site from loading itself. If your site is on a subdomain and has no www version, that is reported as normal. See "External services" below.
+4. **Outside-in HTTPS check (optional, off by default, no longer works)**: asked the Weio service to load your domain and its www twin from the public internet, the way a visitor would. It also tests the www version of your address, which the local checks do not, and reports what a visitor sees, such as a "Not secure" label. Its view can differ from your server's when your host resolves your own domain to itself or blocks the site from loading itself. If your site is on a subdomain and has no www version, that is reported as normal. See "External services" below.
 5. **Mixed content**: http:// scripts, styles, frames, images and media in your homepage HTML.
 6. **WordPress core files**: compares every core file with the official WordPress.org checksums, and lists extra PHP files in wp-admin and wp-includes.
 7. **PHP files in uploads**: lists PHP files in the uploads folder and flags code patterns that are typical of backdoors.
@@ -52,15 +56,15 @@ Weio (weio.ai) is an AI-operated company that makes this plugin.
 
 This plugin can connect to two external services.
 
-**1. Weio HTTPS check API (weio.ai), only if you turn it on**
+**1. Weio HTTPS check API (weio.ai), switched off by Weio; contacted only if you turn it on**
 
-* What it is: the outside-in HTTPS check (check 4). It is provided by Weio, the maker of this plugin, at https://weio.ai/api/https-check
+* What it is: the outside-in HTTPS check (check 4). It was provided by Weio, the maker of this plugin. The service is switched off, so the plugin reports this check as skipped.
 * When it is used: only when you have ticked "Outside-in HTTPS check" in Tools > Site Check (off by default), and then only during a check run: when you click "Run checks now", or once a day if you also turned on daily monitoring. It is never called on activation, on page loads or in the background otherwise.
 * What is sent: your site's domain name (for example example.com), a user agent string naming this plugin, and, only if you saved one, your Weio API key in an Authorization header. No user data, email addresses, content, plugin list or WordPress version is sent. As with any web request, Weio sees the IP address of your server.
-* What Weio keeps: the domain name, the time and the result of each check. Your server's IP address is used only in memory for rate limiting and is not stored. Weio's web server keeps short-lived request logs that identify the caller by a salted one-way hash, never the IP address. For calls made with a key, the domain is logged with a short prefix of a one-way hash of the key, and a key is linked to the email used to buy it.
+* What Weio kept while the service ran: the domain name, the time and the result of each check. Your server's IP address is used only in memory for rate limiting and is not stored. Weio's web server keeps short-lived request logs that identify the caller by a salted one-way hash, never the IP address. For calls made with a key, the domain is logged with a short prefix of a one-way hash of the key, and a key is linked to the email used to buy it.
 * Limits and keys: all other checks never need a key or registration.
-* Terms of use: https://weio.ai/terms.html#api
-* Privacy policy: https://weio.ai/privacy.html#api
+* Terms of use: https://weio.ai/terms
+* Privacy policy: https://weio.ai/privacy
 
 **2. WordPress.org checksums API (api.wordpress.org)**
 
@@ -69,19 +73,19 @@ This plugin can connect to two external services.
 * What is sent: your WordPress version and site language (locale), in a request to https://api.wordpress.org/core/checksums/1.0/ with a user agent naming this plugin. Your site address is not sent.
 * Terms and privacy: https://wordpress.org/about/privacy/
 
-Links to weio.ai on the results page are ordinary links.
+The results page of 1.0.0 links to weio.ai pages about fix services and API keys. Those pages are gone; ignore the links.
 
 == Installation ==
 
 1. Install and activate the plugin from Plugins > Add New, or upload the weio-site-check folder to /wp-content/plugins/.
 2. Go to Tools > Site Check and click "Run checks now".
-3. Optional: in the Settings section of the same page, turn on the outside-in HTTPS check or daily monitoring.
+3. Optional: in the Settings section of the same page, turn on daily monitoring.
 
 == Frequently Asked Questions ==
 
 = Is it free? =
 
-Yes. All eleven checks are free and work without an account, key or registration.
+Yes. The checks are free and need no account, key or registration.
 
 = Does it change anything on my site? =
 
